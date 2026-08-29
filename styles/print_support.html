@@ -1,0 +1,289 @@
+<style>
+  @media print {
+    :root {
+      color-scheme: light !important;
+    }
+
+    html,
+    body,
+    #root,
+    .stApp,
+    [data-testid="stApp"],
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"],
+    [data-testid="stMainBlockContainer"],
+    [data-testid="stSidebar"],
+    [data-testid="stSidebarContent"] {
+      background: #ffffff !important;
+      color: #111111 !important;
+    }
+
+    p,
+    span,
+    label,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    li,
+    th,
+    td,
+    [data-testid="stMarkdownContainer"],
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricLabel"] {
+      color: #111111 !important;
+    }
+
+    button,
+    button *,
+    [data-testid="stDownloadButton"] button,
+    [data-testid="stDownloadButton"] button * {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+    }
+
+    button svg,
+    [data-testid="stDownloadButton"] button svg {
+      color: #ffffff !important;
+      fill: #ffffff !important;
+    }
+
+    [data-testid="stHeader"],
+    [data-testid="stToolbar"],
+    [data-testid="stDecoration"],
+    [data-testid="stStatusWidget"],
+    [data-testid="stSidebarCollapseButton"] {
+      display: none !important;
+    }
+
+    input,
+    textarea,
+    pre,
+    code,
+    [data-baseweb="select"] > div,
+    [data-testid="stForm"],
+    [data-testid="stAlert"] {
+      background-color: #ffffff !important;
+      border-color: #b8b8b8 !important;
+      color: #111111 !important;
+    }
+
+    [data-testid="stSidebar"] {
+      border-right-color: #cccccc !important;
+    }
+
+    .js-plotly-plot,
+    .js-plotly-plot .plot-container,
+    .js-plotly-plot .svg-container,
+    .js-plotly-plot .main-svg {
+      background: #ffffff !important;
+    }
+
+    .js-plotly-plot .bg {
+      fill: #ffffff !important;
+    }
+
+    .js-plotly-plot text {
+      fill: #111111 !important;
+    }
+
+    .js-plotly-plot .gridlayer path {
+      stroke: #dddddd !important;
+    }
+
+    [data-testid="stPlotlyChart"] {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    [data-testid="stPlotlyChart"] .js-plotly-plot {
+      display: none !important;
+    }
+
+    .kakeibo-print-plotly-snapshot {
+      display: block !important;
+      width: 100% !important;
+      height: auto !important;
+      object-fit: contain;
+    }
+
+    html.kakeibo-print-from-dark [data-testid="stDataFrame"] canvas {
+      filter: invert(1) hue-rotate(180deg);
+    }
+
+    * {
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+  }
+</style>
+
+<style>
+  .kakeibo-print-plotly-snapshot {
+    display: none;
+  }
+</style>
+
+<script>
+  (() => {
+    const handlerKey = "__kakeiboPrintSupportV2";
+    if (window[handlerKey]) return;
+
+    const root = document.documentElement;
+
+    const parseColor = (color) => {
+      const value = color.trim();
+      const hex = value.match(/^#([\da-f]{3}|[\da-f]{6})$/i)?.[1];
+      if (hex) {
+        const normalized = hex.length === 3
+          ? [...hex].map((character) => character + character).join("")
+          : hex;
+        return [
+          parseInt(normalized.slice(0, 2), 16),
+          parseInt(normalized.slice(2, 4), 16),
+          parseInt(normalized.slice(4, 6), 16),
+          1,
+        ];
+      }
+
+      return value.match(/[\d.]+/g)?.map(Number);
+    };
+
+    const usesDarkTheme = () => {
+      const candidates = [
+        document.querySelector('[data-testid="stAppViewContainer"]'),
+        document.querySelector(".stApp"),
+        document.body,
+      ];
+
+      for (const element of candidates) {
+        if (!element) continue;
+
+        const style = getComputedStyle(element);
+        const color = style.getPropertyValue("--st-background-color")
+          || style.backgroundColor;
+        const channels = parseColor(color);
+        if (!channels || channels.length < 3) continue;
+
+        const [red, green, blue, alpha = 1] = channels;
+        if (alpha === 0) continue;
+
+        const luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+        return luminance < 128;
+      }
+
+      return false;
+    };
+
+    const createPlotlySnapshot = (plot) => {
+      const container = plot.closest('[data-testid="stPlotlyChart"]')
+        || plot.parentElement;
+      const source = plot.querySelector("svg.main-svg");
+      if (!container || !source) return;
+
+      const clone = source.cloneNode(true);
+      const bounds = plot.getBoundingClientRect();
+      const sourceViewBox = source.viewBox?.baseVal;
+      const width = Number(source.getAttribute("width"))
+        || sourceViewBox?.width
+        || bounds.width;
+      const height = Number(source.getAttribute("height"))
+        || sourceViewBox?.height
+        || bounds.height;
+      if (!width || !height) return;
+
+      clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      clone.setAttribute("width", width);
+      clone.setAttribute("height", height);
+      clone.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      clone.style.position = "static";
+      clone.style.background = "#ffffff";
+
+      const background = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "rect",
+      );
+      background.setAttribute("width", "100%");
+      background.setAttribute("height", "100%");
+      background.setAttribute("fill", "#ffffff");
+      clone.insertBefore(background, clone.firstChild);
+
+      clone.querySelectorAll(".bg").forEach((element) => {
+        element.setAttribute("fill", "#ffffff");
+        element.style.fill = "#ffffff";
+      });
+      clone.querySelectorAll("text").forEach((element) => {
+        element.setAttribute("fill", "#111111");
+        element.style.fill = "#111111";
+      });
+      clone.querySelectorAll(".gridlayer path").forEach((element) => {
+        element.setAttribute("stroke", "#dddddd");
+        element.style.stroke = "#dddddd";
+      });
+
+      const serialized = new XMLSerializer().serializeToString(clone);
+      const snapshot = document.createElement("img");
+      snapshot.className = "kakeibo-print-plotly-snapshot";
+      snapshot.alt = "グラフの印刷用画像";
+      snapshot.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(serialized)}`;
+
+      container.querySelectorAll(":scope > .kakeibo-print-plotly-snapshot")
+        .forEach((element) => element.remove());
+      container.appendChild(snapshot);
+    };
+
+    let snapshotTimer;
+    const refreshPlotlySnapshots = () => {
+      clearTimeout(snapshotTimer);
+      snapshotTimer = setTimeout(() => {
+        document.querySelectorAll(".js-plotly-plot").forEach(createPlotlySnapshot);
+      }, 150);
+    };
+
+    const chartObserver = new MutationObserver((mutations) => {
+      const chartChanged = mutations.some((mutation) => {
+        const target = mutation.target instanceof Element ? mutation.target : null;
+        if (target?.closest(".kakeibo-print-plotly-snapshot")) return false;
+        if (target?.closest(".js-plotly-plot")) return true;
+
+        return [...mutation.addedNodes, ...mutation.removedNodes].some((node) =>
+          node instanceof Element
+          && !node.classList.contains("kakeibo-print-plotly-snapshot")
+          && (node.matches(".js-plotly-plot") || node.querySelector(".js-plotly-plot")),
+        );
+      });
+
+      if (chartChanged) refreshPlotlySnapshots();
+    });
+
+    const preparePrint = () => {
+      document.querySelectorAll(".js-plotly-plot").forEach(createPlotlySnapshot);
+      root.classList.add("kakeibo-printing");
+      root.classList.toggle("kakeibo-print-from-dark", usesDarkTheme());
+    };
+
+    const restoreScreen = () => {
+      root.classList.remove("kakeibo-printing", "kakeibo-print-from-dark");
+    };
+
+    window.addEventListener("beforeprint", preparePrint);
+    window.addEventListener("afterprint", restoreScreen);
+    chartObserver.observe(document.body, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+    });
+    refreshPlotlySnapshots();
+
+    window[handlerKey] = {
+      preparePrint,
+      restoreScreen,
+      refreshPlotlySnapshots,
+      chartObserver,
+    };
+  })();
+</script>
