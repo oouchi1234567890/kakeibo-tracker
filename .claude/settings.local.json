@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node *)",
+      "Bash(python \"C:/claude/my-app/show_datetime.py\")",
+      "Bash(python3 \"C:/claude/my-app/show_datetime.py\")",
+      "Bash(python *)",
+      "Bash(./.venv/Scripts/python.exe -m pip install --disable-pip-version-check -r requirements.txt)",
+      "Bash(./.venv/Scripts/python.exe -m streamlit run app.py --server.headless true --server.port 8501)",
+      "Bash(echo \"started pid $!\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:8501)",
+      "Bash(tasklist //FI \"IMAGENAME eq python.exe\")",
+      "Bash(netstat -ano)",
+      "Bash(./.venv/Scripts/python.exe *)",
+      "Bash(taskkill //PID 34832 //F)",
+      "Bash(taskkill //PID 36444 //F)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP:%{http_code}\\\\n\" http://localhost:8501)",
+      "Bash(tasklist //FI \"IMAGENAME eq streamlit.exe\")",
+      "WebFetch(domain:github.com)",
+      "Bash(.venv/Scripts/python.exe *)",
+      "Bash(taskkill *)"
+    ]
+  }
+}
