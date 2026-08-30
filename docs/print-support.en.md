@@ -113,7 +113,7 @@ The final result was also confirmed in the browser's print preview.
 
 ## Retest Procedure
 
-1. Start the app with `起動.bat`.
+1. Start the app with `start_kakeibo.bat`.
 2. Select Dark mode from the settings menu in the upper-right corner.
 3. Open each page and select **Print** from the menu.
 4. Confirm that the print preview uses a white background and black text.

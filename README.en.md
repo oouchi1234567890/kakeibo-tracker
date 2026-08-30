@@ -75,7 +75,7 @@ cd C:\claude\my-app
 
 ### Quick Start
 
-Double-click `起動.bat`.
+Double-click `start_kakeibo.bat`.
 
 ### Start Manually
 
@@ -89,7 +89,7 @@ The browser should open automatically. If it does not, open `http://localhost:85
 ### Stop the App
 
 - Press `Ctrl + C` in the terminal running the app
-- Or run `終了.bat`
+- Or run `stop_kakeibo.bat`
 
 ## Basic Workflow
 

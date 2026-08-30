@@ -75,7 +75,7 @@ cd C:\claude\my-app
 
 ### 簡単起動
 
-`起動.bat` をダブルクリックしてください。
+`start_kakeibo.bat` をダブルクリックしてください。
 
 ### 手動起動
 
@@ -89,7 +89,7 @@ cd C:\claude\my-app
 ### 終了方法
 
 - アプリ本体のターミナルで `Ctrl + C` を押す
-- もしくは `終了.bat` を実行する
+- もしくは `stop_kakeibo.bat` を実行する
 
 ## 基本の使い方
 

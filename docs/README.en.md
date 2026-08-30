@@ -22,7 +22,7 @@ This illustrated guide explains how to start and use the app, protect your data,
 
 For a smooth first-time setup, use the app in this order:
 
-1. Double-click `起動.bat` to start the app.
+1. Double-click `start_kakeibo.bat` to start the app.
 2. Add your commonly used income and expense categories on the Categories page.
 3. Enter this month's budget for each expense category on the Budget page.
 4. Record your daily income and expenses on the Transactions page.
@@ -35,7 +35,7 @@ For a smooth first-time setup, use the app in this order:
 
 ### Start the App
 
-Double-click `起動.bat` in the project folder. Your browser should open automatically after the app starts.
+Double-click `start_kakeibo.bat` in the project folder. Your browser should open automatically after the app starts.
 
 If the browser does not open, visit:
 
@@ -52,7 +52,7 @@ cd C:\claude\my-app
 
 Use either of the following methods:
 
-- Double-click `終了.bat`.
+- Double-click `stop_kakeibo.bat`.
 - Press `Ctrl + C` in the terminal that opened when the app started.
 
 > [!IMPORTANT]
@@ -198,7 +198,7 @@ Copying this one file creates a complete backup of your data.
 
 ### Safe Backup Procedure
 
-1. Stop the app with `終了.bat` or `Ctrl + C`.
+1. Stop the app with `stop_kakeibo.bat` or `Ctrl + C`.
 2. Copy `data\kakeibo.db`.
 3. Store the copy outside the project folder, such as on a USB drive or in cloud storage.
 
@@ -212,11 +212,11 @@ Open <http://localhost:8501> directly in your browser.
 
 ### Changes Do Not Appear or an Error Occurs
 
-Rerunning the page in the browser may not be enough. Stop the app, then restart it using `起動.bat`.
+Rerunning the page in the browser may not be enough. Stop the app, then restart it using `start_kakeibo.bat`.
 
 ### “Port 8501 is not available” Appears
 
-The app may already be running. Open <http://localhost:8501> to check. If the page does not open, run `終了.bat`, then start the app again.
+The app may already be running. Open <http://localhost:8501> to check. If the page does not open, run `stop_kakeibo.bat`, then start the app again.
 
 ### A Category Cannot Be Deleted
 
